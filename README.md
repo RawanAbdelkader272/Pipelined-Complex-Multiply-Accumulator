@@ -2,7 +2,7 @@
 
 This project implements a hardware accelerator that performs complex multiplication on two coefficient vectors, stores every 5th result, and accumulates the stored values.
 ### What This Design Does
-Reads **100 complex-number pairs** stored in ROM, passes them through a **pipelined complex multiplier**, selects every 5th real-part output (giving 20 values), stores them in a single-port RAM, then **accumulates all 20 intoa single signed integer** — fully in hardware at 100 MHz.
+Reads **100 complex-number pairs** stored in ROM, passes them through a **pipelined complex multiplier**, selects every 5th real-part output (giving 20 values), stores them in a single-port RAM, then **accumulates all 20 into a single signed integer** — fully in hardware at 100 MHz.
 
 ### Pipeline Latency
 - ROM read: 1 cycle
@@ -97,7 +97,7 @@ Pipelined-Complex-Multiply-Accumulator/
 - **All Tests**: ✅ PASS
 
 ## Waveform Signals
-![Simulation Results](top/{sim_results}.png)
+![Simulation Results](top/sim_results.png)
 Key signals to monitor:
 - `/acc_top_tb/u_dut/rom_ptr` - ROM address counter (0-99)
 - `/acc_top_tb/u_dut/wr_cnt` - Write counter (0-4, rolls every 5th)

@@ -1,5 +1,8 @@
 # Pipelined Complex Multiply Accumulator Algorithm — Modelling & FPGA Implementation
 
+> [!NOTE]
+> This is the initial baseline version of the design. The project continues in **[CMAC: Pipelined Real/Complex SIMD Multiply-Accumulate Unit](https://github.com/RawanAbdelkader272/A-Pipelined-Real--and-Complex-Valued-SIMD-Multiply-Accumulate-Unit-for-Digital-Signal-Processors)**, which expands it into a four-lane SIMD unit with real and complex modes, verified with a full UVM environment, assertions and coverage.
+
 This project implements a hardware accelerator that performs complex multiplication on two coefficient vectors, stores every 5th result, and accumulates the stored values.
 ### What This Design Does
 Reads **100 complex-number pairs** stored in ROM, passes them through a **pipelined complex multiplier**, selects every 5th real-part output (giving 20 values), stores them in a single-port RAM, then **accumulates all 20 into a single signed integer** — fully in hardware at 100 MHz.
